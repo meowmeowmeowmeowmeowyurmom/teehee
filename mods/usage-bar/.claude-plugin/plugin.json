@@ -1,0 +1,1 @@
+{ "name": "usage-bar", "version": "0.1.0", "description": "Small usage widget showing current-session (5h) and weekly (7d) limits; minimizes to a tiny icon, closable.", "types": "./types/index.d.ts" }
