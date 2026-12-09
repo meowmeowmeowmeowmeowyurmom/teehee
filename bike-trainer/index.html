@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shift &amp; Stop: Road Bike Trainer, Van Rysel EDR AF Claris</title>
+<meta name="description" content="Interactive trainer for road bike shifting, braking and posture on a Van Rysel EDR AF with Shimano Claris 2x8 and disc brakes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Shift <span>&amp;</span> Stop</h1>
+    <p class="sub">Van Rysel EDR AF · Shimano Claris 2×8 · Tektro MD-C550 disc brakes · 50/34T · 11–34T</p>
+  </div>
+  <div class="toggles">
+    <label class="sel">Surface <select id="surface"><option value="0.8">Dry road</option><option value="0.4">Wet road</option></select></label>
+    <label class="sel">Brake levers <select id="layout"><option value="leftFront">Left = front</option><option value="leftRear">Left = rear</option></select></label>
+    <button class="btn" id="pause" type="button">Pause</button>
+    <button class="btn" id="reset" type="button">Reset</button>
+  </div>
+</header>
+<main class="layout">
+  <section class="stage" aria-label="Bike simulator">
+    <div class="hud" id="hud"></div>
+    <div id="bikeWrap"></div>
+    <div class="chips" id="chips" aria-live="polite"></div>
+    <div class="bars">
+      <div class="bar" id="barF">Front tyre load <b></b><div class="track"><div class="fill"></div></div></div>
+      <div class="bar" id="barR">Rear tyre load <b></b><div class="track"><div class="fill"></div></div></div>
+      <div class="bar" id="tmpF">Front disc <b></b><div class="track"><div class="fill"></div></div></div>
+      <div class="bar" id="tmpR">Rear disc <b></b><div class="track"><div class="fill"></div></div></div>
+    </div>
+    <div class="stagebar">
+      <div class="seg" role="group" aria-label="Hand position" id="posture"></div>
+      <div class="seg" role="group" aria-label="View"><button class="btn" type="button" id="view" aria-pressed="false">Zoom: drivetrain</button></div>
+    </div>
+  </section>
+
+  <section class="cockpit" aria-label="Controls">
+    <div class="shifter" id="shL">
+      <h3>Left hand <span>front derailleur · 2 rings</span></h3>
+      <button class="btn lever" type="button" data-act="leftMain"><span>Sweep the <b>big lever</b> inward<small>Chain to BIG ring (harder)</small></span><em>Q</em></button>
+      <button class="btn lever" type="button" data-act="leftSmall"><span>Push the <b>small paddle</b> inward<small>Chain to SMALL ring (easier)</small></span><em>A</em></button>
+      <button class="btn lever brake" type="button" data-hold="L" id="brkL"><span>Squeeze brake <b id="nameL">front</b><small>Hold to build pressure</small></span><em>hold</em></button>
+    </div>
+    <div class="shifter" id="shR">
+      <h3>Right hand <span>rear derailleur · 8 cogs</span></h3>
+      <button class="btn lever" type="button" data-act="rightMain"><span>Sweep the <b>big lever</b> inward<small>Next BIGGER cog (easier). Shift+key: 2 cogs</small></span><em>P</em></button>
+      <button class="btn lever" type="button" data-act="rightSmall"><span>Push the <b>small paddle</b> inward<small>Next SMALLER cog (harder)</small></span><em>L</em></button>
+      <button class="btn lever brake" type="button" data-hold="R" id="brkR"><span>Squeeze brake <b id="nameR">rear</b><small>Hold to build pressure</small></span><em>hold</em></button>
+    </div>
+    <div class="ride">
+      <div class="slider"><label for="power">Your pedalling power <output id="powerOut">0 W</output></label>
+        <input id="power" type="range" min="0" max="400" step="10" value="0" aria-describedby="pwHelp"><div class="note" id="pwHelp">0 W = coasting (not pedalling). Keys: ↑ ↓</div></div>
+      <div class="slider"><label for="grade">Road gradient <output id="gradeOut">0 %</output></label>
+        <input id="grade" type="range" min="-10" max="14" step="1" value="0"><div class="note">Negative = downhill. Keys: ← →</div></div>
+    </div>
+    <details class="keys"><summary>Keyboard shortcuts</summary>
+      <p><kbd>Q</kbd> left big lever · <kbd>A</kbd> left small paddle · <kbd>P</kbd> right big lever (<kbd>Shift</kbd>+<kbd>P</kbd> = 2 cogs) · <kbd>L</kbd> right small paddle<br>
+      <kbd>Space</kbd> both brakes with good technique · <kbd>F</kbd> front only · <kbd>R</kbd> rear only (hold)<br>
+      <kbd>↑</kbd><kbd>↓</kbd> power · <kbd>←</kbd><kbd>→</kbd> gradient · <kbd>C</kbd> coast · <kbd>1</kbd> tops <kbd>2</kbd> hoods <kbd>3</kbd> drops <kbd>4</kbd> standing</p></details>
+  </section>
+
+  <aside class="side" aria-label="Learning panel">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" aria-controls="p-coach" id="t-coach">Coach</button>
+      <button role="tab" aria-selected="false" aria-controls="p-gears" id="t-gears">Gears</button>
+      <button role="tab" aria-selected="false" aria-controls="p-parts" id="t-parts">Parts</button>
+      <button role="tab" aria-selected="false" aria-controls="p-posture" id="t-posture">Posture</button>
+      <button role="tab" aria-selected="false" aria-controls="p-lessons" id="t-lessons">Lessons</button>
+    </div>
+    <div class="pane" id="p-coach" role="tabpanel" aria-labelledby="t-coach"></div>
+    <div class="pane" id="p-gears" role="tabpanel" aria-labelledby="t-gears" hidden></div>
+    <div class="pane" id="p-parts" role="tabpanel" aria-labelledby="t-parts" hidden></div>
+    <div class="pane" id="p-posture" role="tabpanel" aria-labelledby="t-posture" hidden></div>
+    <div class="pane" id="p-lessons" role="tabpanel" aria-labelledby="t-lessons" hidden></div>
+  </aside>
+</main>
+<footer>
+  <p><b>Model notes.</b> This is a teaching model: drag, rolling resistance, weight transfer, tyre grip and disc heating are simplified. Cassette tooth counts (11-13-15-17-20-23-28-34) are the standard Shimano 8-speed 11–34T set; the retailer page lists 11/34 only. Some markets list this bike with a 48/32T chainset; this model uses the 50/34T shown on Decathlon's European and Canadian pages. Specs: <a href="https://www.decathlon.ie/p/shimano-claris-2x8v-road-bike-edr-af-blue/343180/c59c59m8771106">Decathlon</a>, <a href="https://www.vanrysel.com/en-US/product/edr-af_370359--c3m8955948">Van Rysel</a>, <a href="https://www.manualslib.com/manual/3372841/Shimano-Claris-R2000-Series.html">Shimano Claris R2000 manual</a>.</p>
+</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
