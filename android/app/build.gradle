@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.shiftstop.biketrainer'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.shiftstop.biketrainer'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Signed with the debug key so it can be sideloaded. Use your own keystore for Play Store.
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('webassets')
+}
+
+// The web app lives in ../../bike-trainer; copy it into the APK's assets at build time (single source of truth).
+tasks.register('syncWebAssets', Copy) {
+    from('../../bike-trainer') { include 'index.html', 'styles.css', 'logic.js', 'app.js' }
+    into layout.buildDirectory.dir('webassets')
+}
+preBuild.dependsOn 'syncWebAssets'

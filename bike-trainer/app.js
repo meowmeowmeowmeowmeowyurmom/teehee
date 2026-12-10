@@ -386,8 +386,8 @@ function updateCoach() {
 function updateBars() {
   const lb = state.lastBrake, fl = lb ? lb.frontLoad : 0.44, rl = lb ? lb.rearLoad : 0.56;
   const set = (id, txt, pct, cls) => { const e = $(id); e.querySelector('b').textContent = txt; e.querySelector('.fill').style.width = clamp(pct, 0, 100) + '%'; e.className = 'bar ' + cls; };
-  set('#barF', Math.round(fl * 100) + '% of body weight', fl * 100 / 1.4, fl > 1 ? 'hot' : '');
-  set('#barR', Math.round(rl * 100) + '% of body weight', rl * 100 / 1.4, rl < 0.12 ? 'vhot' : rl < 0.3 ? 'hot' : '');
+  set('#barF', Math.round(fl * 100) + '% of weight', fl * 100 / 1.4, fl > 1 ? 'hot' : '');
+  set('#barR', Math.round(rl * 100) + '% of weight', rl * 100 / 1.4, rl < 0.12 ? 'vhot' : rl < 0.3 ? 'hot' : '');
   const t = (id, T) => set(id, Math.round(T) + ' °C', (T - 25) / 3.25, T > 250 ? 'vhot' : T > 150 ? 'hot' : '');
   t('#tmpF', state.tempF); t('#tmpR', state.tempR);
 }
@@ -513,6 +513,7 @@ function frame(now) {
     const lp = $('#p-lessons'); if (!lp.hidden) { const key = LES.map(l => l.done + '' + Math.floor(l.p)).join(); if (cache.les !== key) { cache.les = key; drawLessons(); } }
   }
 }
+const foot = document.querySelector('footer p'); if (foot) $('#p-coach').insertAdjacentHTML('beforeend', '<h3>About this model</h3><p class="note">' + foot.innerHTML + '</p>');
 setLayout(); setPower(0); setGrade(0);
 window.__app = { get state() { return state; }, input, shift, setPower, setGrade, setPosture, held, LES };
 requestAnimationFrame(frame);

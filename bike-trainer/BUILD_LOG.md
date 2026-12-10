@@ -22,3 +22,12 @@ Aero, rolling resistance, weight transfer, grip and disc heating are simplified 
 
 ## Known limits / V2
 Front-derailleur trim, cable indexing, other models, sound, routes, 3D. On phones the levers sit below the bike, so you scroll between them.
+
+## Android APK (tablets, e.g. OnePlus Pad)
+10. **Tooling.** Installed Android SDK command-line tools, platform 34 and build-tools 34.0.0 into `/home/user/android-sdk` (outside the repo). JDK 21 and Gradle 8.14.3 were already present.
+11. **Project** `android/`: a native Java wrapper (no extra libraries) with one full-screen immersive `WebView` that loads the bundled web app from `assets/`, so it runs fully offline. minSdk 26 (Android 8+), targetSdk 34, resizable and rotation-safe (no restart), screen kept on, no permissions, external links open in the browser, long-press menu disabled so holding the brake buttons is safe. Adaptive vector launcher icon. A Gradle task copies `bike-trainer/` into the APK's assets at build time, so there is one source of truth.
+12. **Tablet UX problem found by screenshot.** At 1130x800 dp the levers were below the fold. Added a landscape layout (>=900 px wide) that fits the whole screen without scrolling: levers in a row of three per hand, sliders under them, bike gets the remaining height. Checked at 1130x800 and 1233x873. Portrait scrolls as before.
+13. **Build and checks.** `./gradlew assembleRelease` gives a 40 KB APK. Verified with `aapt` (package, sdk versions, launcher activity), `apksigner verify` (v2 signature OK), and that all four web files are in `assets/`. Signed with the Android debug key so it can be sideloaded; use your own keystore for Play Store.
+14. **Not verified.** I had no device or emulator, so the APK was not run on a real tablet. The same web files were tested in desktop Chromium at tablet sizes with no console errors.
+
+Rebuild: `cd android && ANDROID_HOME=/path/to/sdk ./gradlew assembleRelease` -> `android/app/build/outputs/apk/release/app-release.apk` (also copied to `dist/ShiftAndStop-1.0.apk`).

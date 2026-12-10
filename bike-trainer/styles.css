@@ -125,3 +125,27 @@ footer a{color:var(--cyan)}
 .shifter h3{font-size:.95rem;flex-wrap:wrap;gap:0 8px}.shifter h3 span{font-size:.8rem}
 .keys{grid-column:1/-1}
 .stage,.cockpit,.side{min-width:0}
+/* Landscape tablet / laptop: everything fits on one screen, no page scroll (levers stay next to the bike). */
+@media (min-width:900px) and (orientation:landscape){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  .top{flex:none}.sub{display:none}
+  .layout{flex:1;min-height:0;width:100%;padding:10px 14px;grid-template-rows:minmax(0,1fr) auto}
+  .stage{display:flex;flex-direction:column;min-height:0}
+  #bikeWrap{flex:1;min-height:0}
+  #bike{height:100%;max-height:none;min-height:0}
+  .stat{padding:2px 8px}.stat b{font-size:1.1rem}.stat small{font-size:.65rem}
+  .hud{margin-bottom:4px}.chips{margin:4px 0;min-height:30px}
+  .side{grid-row:1/span 2;position:static;max-height:none;height:100%;min-height:0}
+  .cockpit{grid-template-columns:1fr 1fr;gap:8px;padding:8px}
+  .ride{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:8px}
+  .cockpit .lever small,.cockpit .note,.keys{display:none}
+  .shifter{padding:8px;gap:6px;display:grid;grid-template-columns:repeat(3,1fr)}
+  .shifter h3{grid-column:1/-1}.shifter h3 span{display:inline}
+  .lever{flex-direction:column;align-items:flex-start;gap:6px;font-size:.88rem;padding:8px;min-height:64px;line-height:1.25}
+  .slider{padding:4px 10px}.slider input{min-height:30px}
+  .bar{font-size:.68rem}
+  footer{display:none}
+}
+* {-webkit-tap-highlight-color:transparent}
+.btn,.lever{-webkit-touch-callout:none}
