@@ -4,7 +4,7 @@ Bike modelled: Van Rysel EDR AF "Road Bike CLARIS 8 Speed Disc" (Shimano Claris 
 
 ## Run it
 - App: `python3 -m http.server 8080 --directory bike-trainer` then open http://localhost:8080
-- Tests: `node --test bike-trainer/` (19 tests)
+- Tests: `node --test bike-trainer/logic.test.js` (19 tests)
 
 ## Timeline
 1. **Skills installed permanently.** Cloned addyosmani/agent-skills (26 skills) and mattpocock/skills (engineering, productivity, misc; `in-progress/` skipped as work in progress). Copied into `.claude/skills/` so they are committed. Name clashes renamed: `prototype` -> `mp-prototype`, `code-review` -> `mp-code-review`. Shared checklists in `.claude/references/`, reviewer subagent prompts in `.claude/agents-addy/`, licenses and update notes in `.claude/skill-sources/`. Committed and pushed (f7d430e).

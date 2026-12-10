@@ -26,7 +26,7 @@ Assumptions (user asked to build directly, so these stand as pre-approved unless
 - Pure logic is unit-tested (`node --test`); UI verified in a real browser at desktop and phone width with no console errors.
 
 ## Commands
-- Test: `node --test bike-trainer/`
+- Test: `node --test bike-trainer/logic.test.js`
 - Run: `python3 -m http.server 8080 --directory bike-trainer`
 
 ## Project Structure
